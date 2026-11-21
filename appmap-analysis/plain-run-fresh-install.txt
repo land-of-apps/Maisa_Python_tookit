@@ -1,0 +1,74 @@
+FFFF.FF..                                                                [100%]
+=================================== FAILURES ===================================
+_______________________ test_run_returns_the_kpu_result ________________________
+tests/test_appmap_scenarios.py:40: in test_run_returns_the_kpu_result
+    response = _client(service).kpu.run(query="What is six times seven?")
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+________________________ test_api_key_is_sent_to_maisa _________________________
+tests/test_appmap_scenarios.py:46: in test_api_key_is_sent_to_maisa
+    _client(service).kpu.run(query="hello")
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+__________________________ test_fast_run_is_sent_once __________________________
+tests/test_appmap_scenarios.py:51: in test_fast_run_is_sent_once
+    _client(service).kpu.run(query="hello")
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+_______________ test_explain_steps_is_sent_as_a_query_parameter ________________
+tests/test_appmap_scenarios.py:56: in test_explain_steps_is_sent_as_a_query_parameter
+    _client(service).kpu.run(query="hello", explain_steps=True)
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+______________ test_client_starts_with_the_newest_httpx_it_allows ______________
+tests/test_appmap_scenarios.py:69: in test_client_starts_with_the_newest_httpx_it_allows
+    client = _client(service)
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+_____________________ test_slow_kpu_run_is_sent_only_once ______________________
+tests/test_appmap_scenarios.py:81: in test_slow_kpu_run_is_sent_only_once
+    _client(service, timeout=1).kpu.run(query="a long task")
+tests/test_appmap_scenarios.py:34: in _client
+    return Maisa(api_key=API_KEY, base_url=fake.url, **kw)
+src/maisa/_client.py:98: in __init__
+    super().__init__(
+src/maisa/_base_client.py:800: in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+E   TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_appmap_scenarios.py::test_client_needs_an_api_key
+PASSED tests/test_appmap_scenarios.py::test_api_key_stays_with_maisa_after_a_redirect
+PASSED tests/test_appmap_scenarios.py::test_error_shaped_success_reply_is_not_a_result
+FAILED tests/test_appmap_scenarios.py::test_run_returns_the_kpu_result - Type...
+FAILED tests/test_appmap_scenarios.py::test_api_key_is_sent_to_maisa - TypeEr...
+FAILED tests/test_appmap_scenarios.py::test_fast_run_is_sent_once - TypeError...
+FAILED tests/test_appmap_scenarios.py::test_explain_steps_is_sent_as_a_query_parameter
+FAILED tests/test_appmap_scenarios.py::test_client_starts_with_the_newest_httpx_it_allows
+FAILED tests/test_appmap_scenarios.py::test_slow_kpu_run_is_sent_only_once - ...
+6 failed, 3 passed in 4.03s

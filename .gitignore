@@ -15,3 +15,5 @@ codegen.log
 
 # AppMap
 tmp/appmap/
+tmp/appmap-locked/
+tmp/appmap-fresh/
