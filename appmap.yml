@@ -1,0 +1,7 @@
+name: maisa-python-sdk
+language: python
+appmap_dir: tmp/appmap
+packages:
+- path: maisa
+- path: tests.fake_maisa
+- path: tests.test_appmap_scenarios
