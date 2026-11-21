@@ -5,3 +5,4 @@ packages:
 - path: maisa
 - path: tests.fake_maisa
 - path: tests.test_appmap_scenarios
+- path: tests.test_fresh_run

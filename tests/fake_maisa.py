@@ -1,4 +1,4 @@
-"""An in-process fake of the Maisa API for the scenario tests.
+"""An in-process mock of the Maisa API for the scenario tests.
 
 A real HTTP server on 127.0.0.1, so the SDK's requests go over the network
 stack and AppMap records them. It answers POST /v1/kpu/run and has switches
@@ -8,6 +8,8 @@ Switches (keyword arguments to set()):
   delay           seconds to wait before answering (to trigger the timeout)
   redirect_to     answer 307 with this URL as the Location
   error_shaped    answer 200 with an error body instead of a result
+  status          answer this HTTP status (with retry_after, a Retry-After header)
+  fail_times      answer `status` only for the first N requests, then normally
 """
 import json
 import threading
@@ -44,6 +46,10 @@ class _Handler(BaseHTTPRequestHandler):
             "idempotency_key": self.headers.get("Idempotency-Key"),
             "body": body,
         })
+        if sw.get("status") and len(self.server.requests) <= sw.get("fail_times", 10**6):
+            extra = {"Retry-After": str(sw["retry_after"])} if sw.get("retry_after") is not None else {}
+            self._send(sw["status"], {"error": "mock error"}, extra)
+            return
         if sw.get("delay"):
             time.sleep(sw["delay"])
         if sw.get("redirect_to"):
