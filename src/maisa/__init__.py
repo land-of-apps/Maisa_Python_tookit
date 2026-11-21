@@ -10,6 +10,7 @@ from ._response import APIResponse as APIResponse, AsyncAPIResponse as AsyncAPIR
 from ._exceptions import (
     APIError,
     MaisaError,
+    KpuRunError,
     ConflictError,
     NotFoundError,
     APIStatusError,
@@ -46,6 +47,7 @@ __all__ = [
     "UnprocessableEntityError",
     "RateLimitError",
     "InternalServerError",
+    "KpuRunError",
     "Timeout",
     "RequestOptions",
     "Client",

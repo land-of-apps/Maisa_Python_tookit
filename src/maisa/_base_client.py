@@ -321,6 +321,23 @@ _HttpxClientT = TypeVar("_HttpxClientT", bound=Union[httpx.Client, httpx.AsyncCl
 _DefaultStreamT = TypeVar("_DefaultStreamT", bound=Union[Stream[Any], AsyncStream[Any]])
 
 
+def _proxy_kwargs(proxies: ProxiesTypes | None) -> dict[str, Any]:
+    """The proxy argument for httpx.Client, for every httpx version we allow.
+
+    httpx 0.28 removed `proxies` (a mapping) in favour of `proxy` (one URL), and
+    rejects the old name even when it is None, so it is passed only when set.
+    """
+    if proxies is None:
+        return {}
+    if "proxies" in inspect.signature(httpx.Client.__init__).parameters:
+        return {"proxies": proxies}
+    if isinstance(proxies, (str, httpx.URL, httpx.Proxy)):
+        return {"proxy": proxies}
+    raise TypeError(
+        "This version of httpx accepts one proxy URL, not a mapping; pass `http_client=` with `mounts=` instead."
+    )
+
+
 class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     _client: _HttpxClientT
     _version: str
@@ -358,7 +375,10 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         self._custom_headers = custom_headers or {}
         self._custom_query = custom_query or {}
         self._strict_response_validation = _strict_response_validation
-        self._idempotency_header = None
+        # Every request carries a fresh Idempotency-Key, and a retry of that
+        # request reuses it, so the server can recognise the copies as one
+        # request (a KPU run does work each time it is received).
+        self._idempotency_header = "Idempotency-Key"
 
     def _enforce_trailing_slash(self, url: URL) -> URL:
         if url.raw_path.endswith(b"/"):
@@ -413,7 +433,10 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
         idempotency_header = self._idempotency_header
         if idempotency_header and options.method.lower() != "get" and idempotency_header not in headers:
-            headers[idempotency_header] = options.idempotency_key or self._idempotency_key()
+            # Keep the key on the options, so a retry of this request sends the same one.
+            if not options.idempotency_key:
+                options.idempotency_key = self._idempotency_key()
+            headers[idempotency_header] = options.idempotency_key
 
         return headers
 
@@ -801,10 +824,12 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             base_url=base_url,
             # cast to a valid type because mypy doesn't understand our type narrowing
             timeout=cast(Timeout, timeout),
-            proxies=proxies,
             transport=transport,
             limits=limits,
-            follow_redirects=True,
+            # A redirect to another host would carry the X-API-Key header and
+            # the request body with it, so redirects are not followed.
+            follow_redirects=False,
+            **_proxy_kwargs(proxies),
         )
 
     def is_closed(self) -> bool:
@@ -1335,10 +1360,12 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             base_url=base_url,
             # cast to a valid type because mypy doesn't understand our type narrowing
             timeout=cast(Timeout, timeout),
-            proxies=proxies,
             transport=transport,
             limits=limits,
-            follow_redirects=True,
+            # A redirect to another host would carry the X-API-Key header and
+            # the request body with it, so redirects are not followed.
+            follow_redirects=False,
+            **_proxy_kwargs(proxies),
         )
 
     def is_closed(self) -> bool:

@@ -22,6 +22,10 @@ class MaisaError(Exception):
     pass
 
 
+class KpuRunError(MaisaError):
+    """A KPU run reply that carries an error, or no result, instead of a result."""
+
+
 class APIError(MaisaError):
     message: str
     request: httpx.Request

@@ -22,6 +22,7 @@ from .._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
+from .._exceptions import KpuRunError
 from .._base_client import (
     make_request_options,
 )
@@ -103,9 +104,18 @@ class Kpu(SyncAPIResource):
                     },
                     kpu_run_params.KpuRunParams,
                 ),
+                post_parser=_check_kpu_result,
             ),
             cast_to=KpuRunResponse,
         )
+
+
+def _check_kpu_result(response: KpuRunResponse) -> KpuRunResponse:
+    """A 200 reply with an error and no result is not a result: raise instead."""
+    if getattr(response, "result", None) is None or getattr(response, "intents", None) is None:
+        error = getattr(response, "error", None)
+        raise KpuRunError(f"The KPU run returned no result: {error or 'result and intents are missing'}")
+    return response
 
 
 class AsyncKpu(AsyncAPIResource):
@@ -182,6 +192,7 @@ class AsyncKpu(AsyncAPIResource):
                     },
                     kpu_run_params.KpuRunParams,
                 ),
+                post_parser=_check_kpu_result,
             ),
             cast_to=KpuRunResponse,
         )
