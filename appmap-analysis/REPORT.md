@@ -95,7 +95,7 @@ SyncAPIClient#request(cast_to=<class 'maisa.types.kpu_run_response.Kp…, option
 ```
 
 `_build_headers` is recorded three times (events 254, 305, 366), each without an idempotency
-header. The fake service's recorded request log (event 406) holds three identical entries:
+header. The mock service's recorded request log (event 406) holds three identical entries:
 `{'path': '/v1/kpu/run', …, 'idempotency_key': None, 'body': '{"query": "a long task"}'}`.
 
 **What is right.** Retrying on timeout is a sensible default for reads, and the retry count can be
@@ -127,7 +127,7 @@ kpu.run("confidential question")
 
 Recorded request log of the second host (event 371): `[{'path': '/v1/kpu/run', 'api_key':
 'test-key-not-a-real-secret', 'idempotency_key': None, 'body': '{"query": "confidential
-question"}'}]`. The redirect itself happens inside httpx, which is not recorded; the fake
+question"}'}]`. The redirect itself happens inside httpx, which is not recorded; the mock
 servers' logs are the evidence for where the request went.
 
 **What is off.** A proxy, a misconfigured base URL, or a compromised endpoint that answers with a
@@ -176,7 +176,7 @@ confirmed.
 
 ### Tests written for this analysis
 
-`tests/test_appmap_scenarios.py`: nine tests. `tests/fake_maisa.py`: the fake API.
+`tests/test_appmap_scenarios.py`: nine tests. `tests/fake_maisa.py`: the mock API.
 
 ### Environments
 
@@ -196,7 +196,7 @@ not part of this analysis. The rest of the existing suite passes.
 
 httpx does not go through `http.client`, so outgoing requests do not appear as HTTP events in the
 recordings. The SDK's own request functions (`_build_request`, `_build_headers`, `_retry_request`,
-`_process_response`) are recorded with their values, and the fake servers' request logs are
+`_process_response`) are recorded with their values, and the mock servers' request logs are
 recorded as return values.
 
 </details>
