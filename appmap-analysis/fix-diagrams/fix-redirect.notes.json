@@ -1,0 +1,83 @@
+{
+  "title": "After the fix: a redirect is not followed, so the key stays with Maisa",
+  "subtitle": "AppMap recording of the finding's test, after the fix \u00b7 appmap-fix branch",
+  "pageTitle": "Redirect fix",
+  "laneLabels": {
+    "test": {
+      "name": "caller",
+      "sub": "played by the test"
+    }
+  },
+  "hide": [
+    "set",
+    "_client",
+    "do_POST",
+    "requests (get)",
+    "url (get)",
+    "to_raw_response_wrapper",
+    "to_streamed_response_wrapper",
+    "make_request_options",
+    "to_httpx_files",
+    "_maybe_override_cast_to",
+    "_prepare_options",
+    "_remaining_retries",
+    "get_max_retries",
+    "default_headers (get)",
+    "_merge_mappings",
+    "_validate_headers",
+    "_prepare_url",
+    "_prepare_request",
+    "custom_auth (get)",
+    "_should_stream_response_body",
+    "is_given",
+    "strip_not_given",
+    "maybe_transform",
+    "_transform_recursive",
+    "_get_annotated_type",
+    "is_mapping",
+    "_proxy_kwargs",
+    "_enforce_trailing_slash",
+    "log_message",
+    "_send",
+    "_idempotency_key",
+    "_build_request",
+    "deepcopy_minimal",
+    "is_list",
+    "is_dict",
+    "extract_files",
+    "_extract_items",
+    "construct",
+    "model_dump",
+    "_make_status_error",
+    "_should_retry_unused"
+  ],
+  "steps": [
+    {
+      "at": "run",
+      "heading": "1 \u00b7 kpu.run(\"confidential question\")"
+    },
+    {
+      "at": "_should_retry",
+      "heading": "2 \u00b7 The reply is 307 to another host"
+    }
+  ],
+  "notes": [
+    {
+      "end": "_make_status_error_from_response",
+      "kind": "ok",
+      "mono": true,
+      "heading": "_base_client.py, the HTTP client",
+      "lines": [
+        "follow_redirects=False   # was True"
+      ]
+    },
+    {
+      "after": "run",
+      "plain": true,
+      "kind": "ok",
+      "lines": [
+        "The other host received nothing (its request log is empty)"
+      ]
+    }
+  ]
+}

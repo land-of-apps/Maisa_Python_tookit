@@ -1,0 +1,89 @@
+{
+  "title": "After the fix: the copies of a slow run share one Idempotency-Key",
+  "subtitle": "AppMap recording of the finding's test, after the fix \u00b7 appmap-fix branch",
+  "pageTitle": "Retry key fix",
+  "laneLabels": {
+    "test": {
+      "name": "caller",
+      "sub": "played by the test"
+    }
+  },
+  "hide": [
+    "set",
+    "_client",
+    "do_POST",
+    "requests (get)",
+    "url (get)",
+    "to_raw_response_wrapper",
+    "to_streamed_response_wrapper",
+    "make_request_options",
+    "to_httpx_files",
+    "_maybe_override_cast_to",
+    "_prepare_options",
+    "_remaining_retries",
+    "get_max_retries",
+    "default_headers (get)",
+    "_merge_mappings",
+    "_validate_headers",
+    "_prepare_url",
+    "_prepare_request",
+    "custom_auth (get)",
+    "_should_stream_response_body",
+    "_calculate_retry_timeout",
+    "_parse_retry_after_header",
+    "is_given",
+    "strip_not_given",
+    "maybe_transform",
+    "_transform_recursive",
+    "_get_annotated_type",
+    "is_mapping",
+    "_proxy_kwargs",
+    "_enforce_trailing_slash",
+    "log_message",
+    "_send",
+    "deepcopy_minimal",
+    "is_list",
+    "is_dict",
+    "extract_files",
+    "_extract_items",
+    "construct",
+    "model_dump",
+    "_make_status_error",
+    "_should_retry_unused"
+  ],
+  "collapse": [
+    "_retry_request#2"
+  ],
+  "steps": [
+    {
+      "at": "run",
+      "heading": "1 \u00b7 kpu.run, timeout 1 s; the service needs 2 s"
+    },
+    {
+      "at": "_retry_request#1",
+      "heading": "2 \u00b7 The run times out and is retried"
+    }
+  ],
+  "notes": [
+    {
+      "after": "_build_headers#1",
+      "kind": "ok",
+      "mono": true,
+      "lane": "_models",
+      "heading": "_base_client.py, _build_headers",
+      "lines": [
+        "if not options.idempotency_key:",
+        "    options.idempotency_key = self._idempotency_key()",
+        "headers[\"Idempotency-Key\"] = options.idempotency_key"
+      ]
+    },
+    {
+      "after": "_build_headers#2",
+      "plain": true,
+      "kind": "ok",
+      "lines": [
+        "Recorded: the same key on every copy (\u20268408a32c9a88)"
+      ]
+    }
+  ]
+}
