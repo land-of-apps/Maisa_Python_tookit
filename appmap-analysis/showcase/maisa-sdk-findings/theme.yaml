@@ -1,0 +1,51 @@
+# =============================================================
+# MAISA SDK FINDINGS SHOWCASE — THEME (Maisa colors, not AppMap's)
+#
+# Colors sampled from the maisa.ai home page on Nov 20, 2026
+# (maisa-homepage-color-reference.png beside this file):
+#   white page, cream banner     #FFFFFF, #F9F9F3
+#   near-black headline text     #232323 (body text #4D4D4D)
+#   deep green buttons           #1B4038
+#   mint and pink accent bars    #C4FFF9, #FFC9D3
+#   olive photo band             #645D47
+# The site's headline face is a light, high-contrast serif. Instrument
+# Serif is the closest free match; Inter is the body face.
+# The diagrams in assets/ use the same palette (tools/branded-diagrams).
+# =============================================================
+
+colors:
+  background: "#f9f9f3"
+  foreground: "#232323"
+  card: "#ffffff"
+  card-foreground: "#232323"
+  primary: "#1b4038"
+  primary-foreground: "#ffffff"
+  secondary: "#ffffff"
+  secondary-foreground: "#232323"
+  muted: "#efefe6"
+  muted-foreground: "#4d4d4d"
+  accent: "#c4fff9"
+  accent-foreground: "#1b4038"
+  border: "rgba(27, 64, 56, 0.18)"
+  support: "#4d4d4d"
+  caption-chip: "rgba(255, 255, 255, 0.92)"
+  caption-text: "#232323"
+  caption-word: "#1b4038"
+  watermark-text: "#232323"
+
+fonts:
+  display: '"Instrument Serif", Georgia, ui-serif, serif'
+  body: '"Inter", ui-sans-serif, system-ui, sans-serif'
+  load:
+    - https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap
+    - https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap
+
+atmosphere:
+  # Cream stage, a faint mint glow at the top, deep green for accents.
+  gradient-stage: >-
+    radial-gradient(120% 70% at 50% 0%, rgba(196, 255, 249, 0.55),
+    transparent 60%), linear-gradient(180deg, #ffffff 0%, #f9f9f3 100%)
+  gradient-accent: "linear-gradient(90deg, #1b4038 0%, #645d47 100%)"
+  shadow-device: >-
+    0 40px 120px -30px rgba(35, 35, 35, 0.25), 0 0 90px -20px
+    rgba(27, 64, 56, 0.18)
