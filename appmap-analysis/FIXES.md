@@ -26,3 +26,8 @@ in `tests/fake_maisa.py`; no Maisa account or live service is used.
 | 2 | Retries are still sent; they are recognisable only if Maisa's API honours `Idempotency-Key`. A server that rejects unknown headers would fail every POST | Low (servers ignore unknown headers) | Confirm with Maisa that the API deduplicates on the key; until then the behaviour is no worse than today |
 | 3 | A deployment whose base URL redirects (for example http → https, or a trailing-slash redirect) now gets an error instead of the response | Low to medium | Use the final URL as `base_url`; the error names the 3xx status |
 | 4 | A caller that handled an error-shaped reply itself now gets an exception | Low | `KpuRunError` carries the reply's error text |
+
+## Before and after, as AppMap recorded it
+
+Each fix's before graph, code change and after graph are side by side in
+[`before-after/BEFORE-AFTER.md`](before-after/BEFORE-AFTER.md).
